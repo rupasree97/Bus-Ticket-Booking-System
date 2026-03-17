@@ -13,7 +13,7 @@ import dao.SeatDAO;
 
 /**
  * Admin panel — provides full system management capabilities.
- * Manages routes, buses, schedules, bookings, payments, and seats.
+ * Manages routes, buses, schedules, bookings, payments, seats
  */
 public class MainAppAdmin {
 
