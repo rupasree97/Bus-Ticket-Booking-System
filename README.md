@@ -94,8 +94,16 @@ The system utilizes a normalized relational database schema comprising several i
 4. Update `DBconnection.java` with your Oracle DB credentials (username/password) if they differ from the defaults.
 
 ### Running the Application
-1. Compile the Java files in the `src` directory.
-2. Run the `bus_ticket.MainLauncher` class.
+1. Compile the Java files in the `src` directory. You will need to include the Oracle JDBC driver in the classpath during compilation. From the project root (`d:\Bus_ticket`):
+   ```bash
+   javac -d bin -cp "C:/oraclexe/app/oracle/product/10.2.0/server/jdbc/lib/ojdbc14.jar;src" src/bus_ticket/*.java src/dao/*.java src/model/*.java
+   ```
+
+2. Run the `bus_ticket.MainLauncher` class. Make sure to include both the compiled output directory (`bin/`) and the JDBC driver in your classpath:
+   ```bash
+   java -cp "bin;C:/oraclexe/app/oracle/product/10.2.0/server/jdbc/lib/ojdbc14.jar" bus_ticket.MainLauncher
+   ```
+
 3. Upon startup, the application will verify the DB connection. If successful, you'll be greeted with the main menu.
 4. **Default Admin Credentials**:
    - Username: `admin`
