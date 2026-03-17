@@ -1,4 +1,4 @@
-# Bus-Ticket-Booking-System
+# Bus Ticket Booking System
 
 A robust, console-based Java application for bus ticket reservations, backed by an Oracle 10g Database using JDBC. This system is designed to provide seamless management of bus schedules, routes, seat assignments, and ticket bookings for both administrators and passengers.
 
@@ -28,6 +28,36 @@ A robust, console-based Java application for bus ticket reservations, backed by 
 
 ## System Architecture
 The application follows a structured **Data Access Object (DAO)** architectural pattern to separate the core business logic and user interface from the database access mechanisms.
+
+```text
++-------------------------------------------------------------------------+
+|                        Presentation Layer (CLI)                         |
++------------------------------------+------------------------------------+
+|             Admin Role             |             User Role              |
+|------------------------------------|------------------------------------|
+| - Manage Routes                    | - Register / Login                 |
+| - Manage Buses                     | - Search Buses                     |
+| - Manage Schedules                 | - Book Tickets                     |
+| - View Bookings & Payments         | - View Past/Upcoming Bookings      |
+| - Manage Seats & Cancellations     | - Cancel Bookings                  |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+|                       Data Access Layer (DAO)                           |
+|-------------------------------------------------------------------------|
+| AdminDAO, BusDAO, RouteDAO, BookingDAO, PaymentDAO, UserDAO, etc.       |
+| (Handles SQL Queries, JDBC Connections, and Result Mapping)             |
++-------------------------------------------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+|                        Data Layer (Oracle DB)                           |
+|-------------------------------------------------------------------------|
+| Tables: users, admin, buses, routes, bookings, payments, seats, etc.    |
+| (Relational Storage, Triggers, Sequences, Constraints)                  |
++-------------------------------------------------------------------------+
+```
 
 1. **Presentation Layer (CLI Interface)**
    - `MainLauncher`: The main entry point that verifies database connectivity and provides the main login/registration menu.
